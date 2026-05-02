@@ -1,2 +1,25 @@
+# Visual Studio
 *.user
 .vs/
+
+# Windows
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editors
+*.swp
+*.swo
+*~
+.idea/
+*.sublime-workspace
+
+# Font license files that shouldn't be redistributed
+# (remove this block if you want to track license docs)
+# fonts/**/*.txt
+# fonts/**/*.pdf

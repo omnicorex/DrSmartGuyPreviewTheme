@@ -1,0 +1,708 @@
+/* ── Questa Sans — body text ── */
+@font-face {
+    font-family: "Questa Sans";
+    src: url("fonts/Questa Sans/QuestaSans-Light.otf") format("opentype");
+    font-weight: 300;
+    font-style: normal;
+}
+@font-face {
+    font-family: "Questa Sans";
+    src: url("fonts/Questa Sans/QuestaSans-LightItalic.otf") format("opentype");
+    font-weight: 300;
+    font-style: italic;
+}
+@font-face {
+    font-family: "Questa Sans";
+    src: url("fonts/Questa Sans/QuestaSans-Regular.otf") format("opentype");
+    font-weight: 400;
+    font-style: normal;
+}
+@font-face {
+    font-family: "Questa Sans";
+    src: url("fonts/Questa Sans/QuestaSans-Italic.otf") format("opentype");
+    font-weight: 400;
+    font-style: italic;
+}
+@font-face {
+    font-family: "Questa Sans";
+    src: url("fonts/Questa Sans/QuestaSans-Medium.otf") format("opentype");
+    font-weight: 500;
+    font-style: normal;
+}
+@font-face {
+    font-family: "Questa Sans";
+    src: url("fonts/Questa Sans/QuestaSans-MediumItalic.otf") format("opentype");
+    font-weight: 500;
+    font-style: italic;
+}
+@font-face {
+    font-family: "Questa Sans";
+    src: url("fonts/Questa Sans/QuestaSans-Bold.otf") format("opentype");
+    font-weight: 700;
+    font-style: normal;
+}
+@font-face {
+    font-family: "Questa Sans";
+    src: url("fonts/Questa Sans/QuestaSans-BoldItalic.otf") format("opentype");
+    font-weight: 700;
+    font-style: italic;
+}
+@font-face {
+    font-family: "Questa Sans";
+    src: url("fonts/Questa Sans/QuestaSans-Black.otf") format("opentype");
+    font-weight: 900;
+    font-style: normal;
+}
+
+/* ── Questa Slab — headings ── */
+@font-face {
+    font-family: "Questa Slab";
+    src: url("fonts/Questa Slab/QuestaSlab-Light.otf") format("opentype");
+    font-weight: 300;
+    font-style: normal;
+}
+@font-face {
+    font-family: "Questa Slab";
+    src: url("fonts/Questa Slab/QuestaSlab-Regular.otf") format("opentype");
+    font-weight: 400;
+    font-style: normal;
+}
+@font-face {
+    font-family: "Questa Slab";
+    src: url("fonts/Questa Slab/QuestaSlab-Italic.otf") format("opentype");
+    font-weight: 400;
+    font-style: italic;
+}
+@font-face {
+    font-family: "Questa Slab";
+    src: url("fonts/Questa Slab/QuestaSlab-Medium.otf") format("opentype");
+    font-weight: 500;
+    font-style: normal;
+}
+@font-face {
+    font-family: "Questa Slab";
+    src: url("fonts/Questa Slab/QuestaSlab-Bold.otf") format("opentype");
+    font-weight: 700;
+    font-style: normal;
+}
+@font-face {
+    font-family: "Questa Slab";
+    src: url("fonts/Questa Slab/QuestaSlab-BoldItalic.otf") format("opentype");
+    font-weight: 700;
+    font-style: italic;
+}
+@font-face {
+    font-family: "Questa Slab";
+    src: url("fonts/Questa Slab/QuestaSlab-Black.otf") format("opentype");
+    font-weight: 900;
+    font-style: normal;
+}
+
+:root {
+    color-scheme: dark;
+
+    /* ── Base Surface ── */
+    --background:       #0F111A;
+    --background-deep:  #080A12;
+    --background-soft:  #1A1C27;
+    --current-line:     #1F2438;
+    --foreground:       #A6ACCD;
+    --comment:          #4B526D;
+
+    /* ── Electric Blues (headings) ── */
+    --blue-electric:    #82AAFF;
+    --blue-cyan:        #89DDFF;
+    --blue-teal:        #80CBC4;
+    --blue-soft:        #B2CCD6;
+
+    /* ── Orange Accents ── */
+    --orange:           #F78C6C;
+    --orange-bright:    #FFCB6B;
+
+    /* ── Syntax Colors ── */
+    --syn-purple:       #C792EA;
+    --syn-green:        #C3E88D;
+    --syn-red:          #FF5370;
+    --syn-yellow:       #FFCB6B;
+
+    /* ── Chrome ── */
+    --border:           #1E2236;
+    --muted-border:     #181B2C;
+    --shadow:           rgba(0, 0, 0, 0.55);
+    --content-width:    960px;
+}
+
+html {
+    min-height: 100%;
+    background: var(--background);
+}
+
+body {
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    background:
+        radial-gradient(ellipse 80% 320px at 50% 0%, rgba(130, 170, 255, 0.07) 0%, transparent 100%),
+        linear-gradient(180deg, rgba(137, 221, 255, 0.04) 0%, transparent 260px),
+        var(--background);
+    color: var(--foreground);
+    font-family: "Questa Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 20px;
+    line-height: 1.7;
+    text-rendering: optimizeLegibility;
+    font-variant-ligatures: common-ligatures discretionary-ligatures contextual;
+    font-feature-settings: "liga" 1, "dlig" 1, "calt" 1, "kern" 1;
+    font-kerning: normal;
+}
+
+body::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+}
+
+body::-webkit-scrollbar-track {
+    background: var(--background-deep);
+}
+
+body::-webkit-scrollbar-thumb {
+    background: var(--current-line);
+    border: 3px solid var(--background-deep);
+    border-radius: 8px;
+}
+
+body::-webkit-scrollbar-thumb:hover {
+    background: var(--comment);
+}
+
+#MainContent {
+    box-sizing: border-box;
+    width: min(var(--content-width), calc(100% - 40px));
+    margin: 0 auto;
+    padding: 48px 0 80px;
+}
+
+@media (max-width: 680px) {
+    body {
+        font-size: 18px;
+    }
+
+    #MainContent {
+        width: calc(100% - 28px);
+        padding-top: 28px;
+    }
+}
+
+::selection {
+    color: var(--foreground);
+    background: rgba(130, 170, 255, 0.28);
+}
+
+/* ── Links ── */
+
+a {
+    color: var(--orange);
+    text-decoration-color: rgba(247, 140, 108, 0.4);
+    text-underline-offset: 0.2em;
+    transition: color 0.15s, text-decoration-color 0.15s;
+}
+
+a:hover,
+a:focus {
+    color: var(--orange-bright);
+    text-decoration-color: currentColor;
+}
+
+/* ── Block spacing ── */
+
+p,
+ul,
+ol,
+dl,
+blockquote,
+pre,
+table,
+figure {
+    margin-top: 0;
+    margin-bottom: 1.2rem;
+}
+
+/* ── Headings ── */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    margin: 1.9em 0 0.65em;
+    font-family: "Questa Slab", Georgia, "Times New Roman", serif;
+    line-height: 1.22;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    font-variant-ligatures: common-ligatures discretionary-ligatures contextual;
+    font-feature-settings: "liga" 1, "dlig" 1, "calt" 1, "kern" 1, "swsh" 1;
+    font-kerning: normal;
+}
+
+h1:first-child,
+h2:first-child,
+h3:first-child {
+    margin-top: 0;
+}
+
+h1 {
+    font-size: 2.2rem;
+    color: var(--blue-electric);
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid rgba(130, 170, 255, 0.22);
+    text-shadow: 0 0 32px rgba(130, 170, 255, 0.18);
+}
+
+h2 {
+    font-size: 1.65rem;
+    color: var(--blue-cyan);
+    padding-bottom: 0.22em;
+    border-bottom: 1px solid rgba(137, 221, 255, 0.14);
+}
+
+h3 {
+    font-size: 1.3rem;
+    color: var(--blue-teal);
+}
+
+h4 {
+    font-size: 1.08rem;
+    color: var(--blue-soft);
+}
+
+h5 {
+    font-size: 0.98rem;
+    color: var(--orange);
+}
+
+h6 {
+    font-size: 0.9rem;
+    color: var(--comment);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+}
+
+/* ── Horizontal rule ── */
+
+hr {
+    height: 1px;
+    margin: 2.2rem 0;
+    border: 0;
+    background: linear-gradient(90deg, transparent, rgba(130, 170, 255, 0.25), transparent);
+}
+
+/* ── Inline text ── */
+
+strong,
+b {
+    color: #E4E9FF;
+    font-weight: 700;
+}
+
+em,
+i {
+    color: var(--orange-bright);
+}
+
+mark {
+    color: var(--background-deep);
+    background: var(--orange-bright);
+    border-radius: 3px;
+    padding: 0 0.2em;
+}
+
+small {
+    color: var(--comment);
+}
+
+abbr[title] {
+    text-decoration-color: var(--orange);
+}
+
+/* ── Lists ── */
+
+ul,
+ol {
+    padding-left: 1.6rem;
+}
+
+li {
+    margin: 0.3rem 0;
+}
+
+li::marker {
+    color: var(--orange);
+}
+
+/* ── Blockquote ── */
+
+blockquote {
+    margin-left: 0;
+    padding: 0.8rem 1.1rem;
+    border-left: 4px solid var(--orange);
+    background: rgba(247, 140, 108, 0.06);
+    color: #C5CBDF;
+    box-shadow: 0 8px 24px var(--shadow);
+    border-radius: 0 6px 6px 0;
+}
+
+blockquote > :last-child {
+    margin-bottom: 0;
+}
+
+/* ── Code & Keyboard ── */
+
+code,
+kbd,
+samp {
+    border-radius: 4px;
+    font-family: "Cascadia Code", "Cascadia Mono", Consolas, "Courier New", monospace;
+    font-size: 0.91em;
+}
+
+:not(pre) > code {
+    border: 1px solid rgba(247, 140, 108, 0.22);
+    background: rgba(247, 140, 108, 0.08);
+    color: var(--orange);
+    padding: 0.13em 0.36em;
+}
+
+kbd {
+    border: 1px solid var(--border);
+    border-bottom-color: var(--comment);
+    background: var(--background-soft);
+    color: var(--foreground);
+    padding: 0.12em 0.44em;
+    box-shadow: inset 0 -1px 0 var(--comment);
+}
+
+/* ── Code Blocks ── */
+
+pre {
+    overflow: auto;
+    border: 1px solid rgba(130, 170, 255, 0.12);
+    border-radius: 10px;
+    background: var(--background-deep) !important;
+    box-shadow:
+        0 2px 0 rgba(130, 170, 255, 0.06),
+        0 16px 40px var(--shadow);
+}
+
+pre code {
+    display: block;
+    padding: 1.1rem 1.2rem;
+    color: var(--foreground);
+    background: transparent;
+    font-size: 0.93em;
+    line-height: 1.6;
+}
+
+/* ── Syntax Highlighting (terminal-bright, dark-mode) ── */
+
+.hljs {
+    background: var(--background-deep) !important;
+    color: var(--foreground) !important;
+}
+
+/* Keywords, control flow */
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-literal,
+.hljs-section {
+    color: var(--syn-purple) !important;
+    font-style: italic;
+}
+
+/* Functions, subst */
+.hljs-function .hljs-keyword,
+.hljs-subst {
+    color: var(--blue-electric) !important;
+    font-style: normal;
+}
+
+/* Strings, names, attributes */
+.hljs-string,
+.hljs-addition,
+.hljs-template-tag,
+.hljs-template-variable {
+    color: var(--syn-green) !important;
+}
+
+/* Variables, bullets, symbols */
+.hljs-variable,
+.hljs-name,
+.hljs-bullet,
+.hljs-attribute {
+    color: var(--blue-cyan) !important;
+}
+
+/* Type names, class titles */
+.hljs-type,
+.hljs-title {
+    color: var(--syn-yellow) !important;
+}
+
+/* Comments */
+.hljs-comment,
+.hljs-quote,
+.hljs-deletion,
+.hljs-meta {
+    color: var(--comment) !important;
+    font-style: italic;
+}
+
+/* Numbers, regex, built-ins */
+.hljs-number,
+.hljs-regexp,
+.hljs-built_in,
+.hljs-builtin-name {
+    color: var(--orange) !important;
+}
+
+/* Params */
+.hljs-params,
+.hljs-class .hljs-title {
+    color: var(--blue-teal) !important;
+}
+
+/* HTML/XML tags */
+.hljs-tag {
+    color: var(--syn-red) !important;
+}
+
+.hljs-attr {
+    color: var(--blue-cyan) !important;
+}
+
+/* Links in code */
+.hljs-link {
+    color: var(--orange) !important;
+}
+
+/* ── Tables ── */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: rgba(8, 10, 18, 0.7);
+    box-shadow: 0 12px 28px var(--shadow);
+}
+
+th,
+td {
+    border: 1px solid var(--muted-border);
+    padding: 0.65rem 0.8rem;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background: rgba(130, 170, 255, 0.1);
+    color: var(--blue-electric);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+tbody tr:nth-child(even) {
+    background: rgba(130, 170, 255, 0.04);
+}
+
+tbody tr:hover {
+    background: rgba(247, 140, 108, 0.06);
+}
+
+/* ── Line Highlight ── */
+
+.line-highlight {
+    background: rgba(247, 140, 108, 0.1) !important;
+    box-shadow:
+        inset 3px 0 0 var(--orange),
+        0 0 0 1px rgba(247, 140, 108, 0.18);
+}
+
+p.line-highlight,
+h1.line-highlight,
+h2.line-highlight,
+h3.line-highlight,
+h4.line-highlight,
+h5.line-highlight,
+h6.line-highlight,
+li.line-highlight,
+blockquote.line-highlight,
+table.line-highlight,
+pre.line-highlight {
+    border-radius: 6px;
+    margin-left: -10px;
+    margin-right: -10px;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+code.line-highlight,
+pre.line-highlight,
+pre code.line-highlight {
+    background: rgba(31, 36, 56, 0.94) !important;
+}
+
+/* ── Media ── */
+
+img,
+video,
+svg {
+    max-width: 100%;
+    height: auto;
+}
+
+img {
+    border-radius: 7px;
+}
+
+figure {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+figcaption {
+    margin-top: 0.44rem;
+    color: var(--comment);
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+/* ── Forms ── */
+
+input,
+textarea,
+select,
+button {
+    font: inherit;
+}
+
+input[type="checkbox"] {
+    accent-color: var(--orange);
+}
+
+.task-list-item {
+    list-style: none;
+}
+
+.task-list-item input {
+    margin-left: -1.35rem;
+    margin-right: 0.45rem;
+}
+
+/* ── Badges ── */
+
+.badge,
+.label {
+    border-radius: 999px;
+    background: var(--background-soft);
+    color: var(--blue-cyan);
+    padding: 0.1em 0.55em;
+    font-size: 0.82em;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+}
+
+/* ── Alerts ── */
+
+.markdown-alert,
+.alert,
+.note {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--blue-electric);
+    border-radius: 8px;
+    background: rgba(130, 170, 255, 0.05);
+    padding: 0.8rem 1.1rem;
+}
+
+.warning,
+.caution {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--orange);
+    border-radius: 8px;
+    background: rgba(247, 140, 108, 0.06);
+    padding: 0.8rem 1.1rem;
+}
+
+.important {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--orange-bright);
+    border-radius: 8px;
+    background: rgba(255, 203, 107, 0.05);
+    padding: 0.8rem 1.1rem;
+}
+
+.tip {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--syn-green);
+    border-radius: 8px;
+    background: rgba(195, 232, 141, 0.05);
+    padding: 0.8rem 1.1rem;
+}
+
+.markdown-alert > :last-child,
+.alert > :last-child,
+.note > :last-child,
+.warning > :last-child,
+.tip > :last-child,
+.important > :last-child,
+.caution > :last-child {
+    margin-bottom: 0;
+}
+
+/* ── Icons ── */
+
+.fa {
+    color: var(--blue-electric);
+}
+
+/* ── Last child spacing ── */
+
+#MainContent > :last-child {
+    margin-bottom: 0;
+}
+
+/* ── Print ── */
+
+@media print {
+    :root {
+        color-scheme: light;
+    }
+
+    body {
+        background: #ffffff;
+        color: #111111;
+    }
+
+    #MainContent {
+        width: auto;
+        padding: 0;
+    }
+
+    a,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    strong,
+    em {
+        color: #111111;
+    }
+
+    pre,
+    table,
+    blockquote {
+        box-shadow: none;
+    }
+}
